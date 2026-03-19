@@ -1,104 +1,47 @@
-🛡️ Cyber Threat Detection Based on Artificial Neural Networks Using Event Profiles
+# Cyber Threat Detection using Artificial Neural Networks
 
-A deep learning-based AI-SIEM system for automated cyber threat detection using event profiling and multiple neural network architectures.
+This project implements a cyber threat detection system using various machine learning and deep learning models. It features a graphical user interface (GUI) built with Tkinter for easy interaction.
 
+## Project Overview
 
-📖 Overview
-This project implements an AI-SIEM (Artificial Intelligence – Security Information and Event Management) system that converts collected security events into individual event profiles and applies deep learning methods to detect cyber threats with high accuracy.
-The system compares the performance of deep learning models (LSTM, CNN) against five conventional machine learning algorithms (SVM, KNN, Random Forest, Naïve Bayes, Decision Tree) on the NSL-KDD benchmark dataset.
+The system is designed to detect cyber threats based on network event profiles. It loads network traffic data, preprocesses it, and then trains and evaluates several classification models to identify malicious activities.
 
-Bachelor of Technology – Computer Science & Engineering
-GITAM School of Technology, GITAM (Deemed to be University), Hyderabad – April 2024
-Guide: Dr. K. Santosh Chandra Rao, Assistant Professor, Dept. of CSE
+The following machine learning and deep learning models are implemented and compared:
+* Long Short-Term Memory (LSTM)
+* Convolutional Neural Network (CNN)
+* Support Vector Machine (SVM)
+* K-Nearest Neighbors (KNN)
+* Decision Tree
+* Random Forest
+* Naive Bayes (BernoulliNB)
 
+The performance of each model is evaluated based on precision, recall, F1-score, and accuracy.
 
-✨ Key Features
+## Files in the Project
 
-TF-IDF Feature Extraction – Converts raw network event data into meaningful feature vectors
-Event Profiling – Groups security events into structured profiles for pattern analysis
-Deep Learning Models – LSTM and CNN architectures for threat classification
-Multi-Algorithm Comparison – Benchmarks against SVM, KNN, Random Forest, Naïve Bayes, and Decision Tree
-GUI Interface – Tkinter-based desktop application for step-by-step execution
-Comparison Graphs – Visual accuracy, precision, recall, and F-measure plots across all algorithms
+* **`CyberThreatDetection.py`**: The main Python script that runs the application. It includes the GUI, data processing, model training, and evaluation logic.
+* **`test.py`**: Appears to be a script for testing or potentially another version of the detection mechanism, also utilizing machine learning techniques.
+* **`requirements.txt`**: A text file listing the necessary Python packages to run the project.
+* **`datasets/`**: This directory contains the datasets used for training and testing the models.
+    * `kdd_train.csv`: The training dataset.
+    * `kdd_test.csv`: The testing dataset.
 
+## Datasets
 
-🏗️ System Architecture
-Dataset
-   │
-   ▼
-Select & View Dataset ──► Feature Extraction (TF-IDF)
-   │                              │
-   ▼                              ▼
-Data Preprocessing         Classification (LSTM / CNN / SVM / KNN / RF / NB / DT)
-   │                              │
-   ▼                              ▼
-Train / Test Split ────► Prediction ──► Result Generation
-Pipeline Modules
-StepModuleDescription1Data ParsingLoads dataset and parses into raw event model2TF-IDFConverts raw data into event vectors with normal/attack signatures3Event ProfilingSplits data into 80% train / 20% test sets4Neural Network ProfilingTrains LSTM and CNN models and evaluates metrics5Conventional MLRuns SVM, KNN, RF, NB, DT for comparison
+The project uses the KDD Cup 1999 dataset, a widely used benchmark for intrusion detection. The datasets (`kdd_train.csv` and `kdd_test.csv`) contain various features extracted from network connections, along with labels indicating whether a connection is normal or an attack. Features include duration, protocol type, service, flag, source and destination bytes, and many more.
 
-📊 Results Summary
-AlgorithmAccuracyCNN~99% ✅LSTM~94%Random Forest~77%SVM~83.5%Naïve Bayes~67%KNN~71.3%Decision Tree~53.25%
+## Setup and Dependencies
 
-CNN achieves the highest accuracy and precision among all evaluated algorithms.
+To run this project, you need Python and the packages listed in `requirements.txt`.
 
+Key dependencies include:
+* tkinter (usually included with Python)
+* matplotlib
+* numpy
+* pandas
+* scikit-learn
+* keras
 
-🗂️ Project Structure
-CyberThreatDetection/
-│
-├── CyberThreatDetection.py   # Main GUI application
-├── test.py                   # Standalone SVM test script
-├── run.bat                   # Windows launcher
-├── requirements.txt          # Python dependencies
-│
-└── datasets/
-    ├── kdd_train.csv          # NSL-KDD training dataset
-    └── kdd_test.csv           # NSL-KDD test dataset
-
-
-🚀 Getting Started
-1. Clone the Repository
-bashgit clone https://github.com/your-username/CyberThreatDetection.git
-cd CyberThreatDetection
-2. Set Up Python Environment (Anaconda recommended)
-bashconda create -n py35 python=3.5 anaconda
-conda activate py35
+You can install the dependencies using pip:
+```bash
 pip install -r requirements.txt
-3. Run the Application
-Windows:
-bashrun.bat
-Or directly:
-bashpython CyberThreatDetection.py
-
-🖥️ How to Use (GUI Walkthrough)
-
-Upload Train Dataset – Load kdd_train.csv from the datasets folder
-Run Preprocessing TF-IDF Algorithm – Convert raw data to TF-IDF feature vectors
-Generate Event Vector – Create train/test split (80% / 20%)
-Neural Network Profiling – Train LSTM and CNN models (may take several minutes)
-Run SVM / KNN / RF / NB / DT – Execute conventional ML algorithms for comparison
-View Graphs – Click Accuracy / Precision / Recall / FMeasure Comparison Graph buttons
-
-
-🧠 Algorithms Implemented
-Deep Learning
-
-LSTM (Long Short-Term Memory) – Sequential model with dropout regularization
-CNN (Convolutional Neural Network) – Dense network with ReLU activations and softmax output
-
-Conventional Machine Learning
-
-Support Vector Machine (SVM)
-K-Nearest Neighbors (KNN)
-Random Forest (RF)
-Naïve Bayes (NB)
-Decision Tree (DT)
-
-
-📚 Dataset
-NSL-KDD Dataset
-A widely-used benchmark for network intrusion detection, containing labeled network connection records with both normal traffic and various attack types:
-
-normal – Benign traffic
-neptune, satan, smurf, pod, back, teardrop, nmap, ipsweep, portsweep, warezmaster, warezclient, guess_passwd, ftp_write, multihop, rootkit, buffer_overflow, imap – Attack categories
-
-Training set: 9,999 records | Split: 7,999 train / 2,000 test
